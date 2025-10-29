@@ -1,0 +1,43 @@
+{
+  "name": "document-information-extraction-srv",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4.10.0",
+    "dotenv": "^17.2.3",
+    "express": "^4",
+    "sap-cf-axios": "^1.0.2"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "dev": "cds-serve --in-memory --with-mocks",
+    "dev_hana": "cds watch",
+    "start:prd": "node --inspect=0.0.0.0:9229 ./node_modules/.bin/cds-serve",
+    "build": "mbt build --mtar=usuario_1.0.0.mtar",
+    "deploy": "cf deploy mta_archives/usuario_1.0.0.mtar"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "connectivity": true,
+      "destinations": true,
+      "application-logging": true,
+      "db": {
+        "kind": "hana"
+      },
+      "auth": "dummy"
+    },
+    "hana": {
+      "deploy-format": "hdbtable"
+    },
+    "rest": {
+      "max_body_size": "5mb"
+    }
+  }
+}

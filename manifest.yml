@@ -1,0 +1,22 @@
+applications:
+  - name: document-information-extraction-srv
+    random-route: true
+    path: . # Path to your app
+    routes:
+      - route: document-information-extraction-srv.cfapps.us10-001.hana.ondemand.com
+    memory: 2G
+    instances: 1
+    disk_quota: 2G # Increase disk quota to 1GB or more
+    buildpacks:
+      - nodejs_buildpack # Buildpack for Node.js
+    command: npm run start:prod # Define the start command (ensure it's set up in package.json)
+    env:
+      DOCUMENT_INFORMATION_EXTRACTION_Client: default
+      DOCUMENT_INFORMATION_EXTRACTION_DESTINATION: documentAIDestination
+      destinations: >
+        [
+        ]
+    services:
+      - destination-service
+      - connectivity-service
+      - hdi_DIE
